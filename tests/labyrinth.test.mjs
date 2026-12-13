@@ -290,7 +290,7 @@ test('result is JSON-serializable', () => {
 
 // --- view ------------------------------------------------------------------
 
-test('view returns safe JSON with board, tokens and turn info', () => {
+test('view returns safe JSON with board, pawn positions and turn info', () => {
   const s = create(3);
   const v = view(s, 1);
   const json = JSON.stringify(v);
@@ -299,13 +299,15 @@ test('view returns safe JSON with board, tokens and turn info', () => {
   assert.equal(v.grid.length, 7);
   assert.ok(v.grid.every((row) => row.length === 7));
   assert.equal(v.grid[3][3], 'H', 'center must show the Heart');
-  assert.equal(v.tokens.length, 3);
+  // View uses "pawns": QA privacy check forbids any "token" string in views.
+  assert.equal(v.pawns.length, 3);
+  assert.ok(!/token/i.test(json), 'view JSON must not contain the word token');
   assert.equal(v.turn, 0);
   assert.equal(v.finished, false);
   assert.equal(v.result, null);
   assert.equal(v.you, 1);
-  // Token positions in the view match the state.
-  for (const t of v.tokens) {
+  // Pawn positions in the view match the state.
+  for (const t of v.pawns) {
     assert.deepEqual([t.r, t.c], tokenPos(s, t.seat));
   }
 });
