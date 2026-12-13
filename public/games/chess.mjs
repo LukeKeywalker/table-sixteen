@@ -610,12 +610,12 @@ export function fromFen(fen) {
 // ---- DOM rendering (no DOM access at import time) ----
 
 const CSS = `
-.t16-chess { --sq: min(11vw, 52px); font-family: system-ui, sans-serif; color: #222; }
+.t16-chess { --sq: min(11vw, 52px); container-type: inline-size; font-family: system-ui, sans-serif; color: #222; max-width: 100%; }
 .t16-chess-status { margin: 4px 0 8px; min-height: 1.4em; font-size: 0.95rem; }
-.t16-chess-board { display: grid; grid-template-columns: repeat(8, var(--sq)); grid-auto-rows: var(--sq);
-  width: max-content; border: 2px solid #5b4636; border-radius: 4px; touch-action: manipulation; }
+.t16-chess-board { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); grid-auto-rows: 1fr;
+  width: min(100%, 26rem); aspect-ratio: 1; border: 2px solid #5b4636; border-radius: 4px; touch-action: manipulation; }
 .t16-chess-sq { display: flex; align-items: center; justify-content: center; border: 0; padding: 0;
-  font-size: calc(var(--sq) * 0.72); line-height: 1; cursor: pointer; position: relative; background: #f0d9b5; }
+  font-size: min(calc(var(--sq) * 0.72), 9cqi); line-height: 1; cursor: pointer; position: relative; background: #f0d9b5; }
 .t16-chess-sq.t16-chess-dark { background: #b58863; }
 .t16-chess-sq.t16-chess-white-piece { color: #fff; text-shadow: 0 0 2px #000, 0 1px 2px #000; }
 .t16-chess-sq.t16-chess-black-piece { color: #111; text-shadow: 0 0 2px rgba(255,255,255,.6); }
@@ -626,7 +626,7 @@ const CSS = `
 .t16-chess-dot-cap::after { content: ""; position: absolute; inset: 6%; border-radius: 50%;
   border: 3px solid rgba(26,115,232,.6); }
 .t16-chess-promo { display: flex; gap: 6px; margin-top: 8px; }
-.t16-chess-promo button { font-size: 1.6rem; width: 48px; height: 48px; cursor: pointer; }
+.t16-chess-promo button { font-size: 1.6rem; width: 48px; height: 48px; max-width: 22vw; cursor: pointer; }
 .t16-chess:focus-visible { outline: 2px solid #1a73e8; }
 `;
 

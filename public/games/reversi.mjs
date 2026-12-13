@@ -331,7 +331,7 @@ const STYLE = `
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
   gap: 2px;
-  width: min(92vw, 480px);
+  width: min(100%, 480px);
   aspect-ratio: 1 / 1;
   background: #14532d;
   padding: 6px;

@@ -64,6 +64,10 @@ body.lobby-body {
   gap: 1rem;
 }
 
+/* Grid items must be allowed to shrink below their content width so boards
+   sized to their container (not the viewport) fit small screens. */
+.lobby-main > * { min-width: 0; }
+
 .lobby-status {
   margin: 0;
   min-height: 1.5em;
@@ -209,7 +213,7 @@ body.lobby-body {
 
 .lobby-hint { color: var(--lobby-ink-dim); font-size: 0.9rem; }
 
-.lobby-game-root { margin-bottom: 0.75rem; }
+.lobby-game-root { margin-bottom: 0.75rem; min-width: 0; }
 
 .lobby-empty { color: var(--lobby-ink-dim); font-style: italic; }
 

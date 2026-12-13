@@ -33,7 +33,8 @@ const CSS = `
 .${P}-player[data-winner="true"]{border-color:#d99a00;background:#fdf3d7}
 .${P}-tag{font-size:0.75rem;color:#5a6378}
 .${P}-turn{min-height:1.4rem;font-size:0.95rem;margin:0.5rem 0 0}
-.${P}-board{margin:0.75rem 0}
+.${P}-board{margin:0.75rem 0;min-width:0}
+.${P}-root{min-width:0}
 .${P}-status{min-height:1.4rem;font-size:0.95rem;margin:0.25rem 0}
 .${P}-status[data-error="true"]{color:#b3261e}
 .${P}-result{border:1px solid #d99a00;background:#fdf3d7;border-radius:0.5rem;padding:0.5rem 0.75rem;margin:0.5rem 0}

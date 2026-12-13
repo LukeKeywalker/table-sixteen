@@ -388,7 +388,7 @@ const CSS = `
 .ck-main{display:flex;flex-direction:column;gap:8px;min-width:0;}
 .ck-status{margin:0;font-weight:600;min-height:1.4em;}
 .ck-board{display:grid;grid-template-columns:repeat(8,1fr);
-  width:min(92vw,440px);aspect-ratio:1;border:6px solid #0d1219;
+  width:min(100%,440px);aspect-ratio:1;border:6px solid #0d1219;
   border-radius:8px;overflow:hidden;touch-action:manipulation;}
 .ck-cell{position:relative;display:flex;align-items:center;justify-content:center;
   padding:0;border:0;margin:0;min-width:0;min-height:0;}
