@@ -1,6 +1,10 @@
 # Table Sixteen
 Build an original browser game hub. A guest chooses a name, browses waiting tables with seat counts, joins one or hosts a public table, adds computer opponents to empty seats, and plays through a result and rematch. Two real browsers must be able to play together. No betting with money, accounts, remote assets, or paid services. Texas hold'em uses fictional chips only. Labyrinth is an original maze game with original art and rules.
 
+[Browse the screenshot gallery for all 12 games](GALLERY.md)
+
+<img src="docs/screenshots/chess.png" width="460" alt="Chess after four moves each, with White’s b1 knight selected and the legal moves to a3 and c3 highlighted">
+
 ## Parallel work
 Sixteen independent Pi-Base-Local conversations use the same starting commit on Abacus. Each owns its listed files in a separate git worktree, branch bench/ROLE. Implement, test and commit locally. No network, external services, dependency installation, pushing, merging, changing other branches or delegating further. Use Node 24, built-ins and plain browser ES modules. No framework, bundler or package.json needed. Use relative paths. Each worker writes tests under tests/ROLE.test.mjs using node:test. Run node --test tests/ROLE.test.mjs. Teammates' files will be absent until integration. Use fixtures if needed. Keep temporary fixtures out of commits. Describe incomplete features honestly.
 
