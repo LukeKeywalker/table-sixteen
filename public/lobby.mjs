@@ -51,28 +51,43 @@ export function gameLabel(gameId, games) {
   return found ? found.name : gameId;
 }
 
+/**
+ * Occupied seat count for a table-like object.
+ * Public list rows carry `seats`; snapshot objects (GET /api/tables/:id) do
+ * not — they carry `players` with null for empty seats. Accept both so the
+ * waiting room can evaluate start/join rules from its snapshot.
+ */
+export function occupiedSeats(table) {
+  if (!table) return 0;
+  if (typeof table.seats === 'number') return table.seats;
+  if (Array.isArray(table.players)) {
+    return table.players.filter((p) => p !== null && p !== undefined).length;
+  }
+  return 0;
+}
+
 /** "3/4 seats" style summary for a public table row. */
 export function seatsLabel(table) {
-  return `${table.seats}/${table.max} seats`;
+  return `${occupiedSeats(table)}/${table.max} seats`;
 }
 
 /** A table may be joined while waiting and not full. */
 export function canJoin(table) {
-  return !!table && table.phase === 'waiting' && table.seats < table.max;
+  return !!table && table.phase === 'waiting' && occupiedSeats(table) < table.max;
 }
 
 /** Start requires enough occupied seats for the game's minimum. */
 export function canStart(table, game) {
   if (!table || table.phase !== 'waiting') return false;
   const min = game && typeof game.min === 'number' ? game.min : 2;
-  return table.seats >= min;
+  return occupiedSeats(table) >= min;
 }
 
 /** Reason a join is refused, or null when joinable. */
 export function joinBlockReason(table) {
   if (!table) return 'Unknown table';
   if (table.phase !== 'waiting') return 'Game already in progress';
-  if (table.seats >= table.max) return 'Table is full';
+  if (occupiedSeats(table) >= table.max) return 'Table is full';
   return null;
 }
 

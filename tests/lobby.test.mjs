@@ -21,6 +21,7 @@ import {
   startBlockReason,
   roster,
   seatOptions,
+  occupiedSeats,
   api,
   STORAGE_KEY_NAME,
   STORAGE_KEY_TABLE,
@@ -110,6 +111,46 @@ test('join and start block reasons are human readable', () => {
   assert.equal(startBlockReason({ phase: 'waiting', seats: 2, max: 4 }, GAMES[0]), null);
   assert.match(startBlockReason({ phase: 'waiting', seats: 1, max: 4 }, GAMES[1]), /at least 4/);
   assert.equal(startBlockReason({ phase: 'playing', seats: 4, max: 4 }, GAMES[0]), 'Game already started');
+});
+
+test('regression: snapshot-shaped tables (no seats field) drive canStart/join rules', () => {
+  // Real GET /api/tables/:id snapshot shape: players with null gaps and bot
+  // entries, NO seats field. External browser smoke found Start stuck
+  // disabled for a chess table with two guests because the lobby read
+  // table.seats off the snapshot.
+  const chess = GAMES[0];
+  const twoGuests = {
+    id: 't1', game: 'chess', max: 2, phase: 'waiting',
+    players: [{ name: 'Alice', bot: false }, { name: 'Bob', bot: false }],
+    you: 0, host: 0, version: 3, view: {}, moves: [], result: null,
+  };
+  assert.equal(occupiedSeats(twoGuests), 2);
+  assert.equal(canStart(twoGuests, chess), true, 'two guests on a chess table may start');
+  assert.equal(startBlockReason(twoGuests, chess), null);
+  assert.equal(joinBlockReason(twoGuests), 'Table is full');
+  assert.equal(canJoin(twoGuests), false);
+
+  const oneGuest = { ...twoGuests, players: [{ name: 'Alice', bot: false }, null] };
+  assert.equal(canStart(oneGuest, chess), false);
+  assert.match(startBlockReason(oneGuest, chess), /at least 2/);
+
+  // Bot seats count toward occupancy (bot path: host adds a computer).
+  const withBot = {
+    ...twoGuests, game: 'hearts', max: 4,
+    players: [{ name: 'Alice', bot: false }, { name: 'Bot 1', bot: true }, null, null],
+  };
+  assert.equal(occupiedSeats(withBot), 2);
+  assert.equal(canStart(withBot, GAMES[1]), false);
+  const heartsReady = {
+    ...withBot,
+    players: [{ name: 'Alice', bot: false }, { name: 'Bot 1', bot: true }, { name: 'Bot 2', bot: true }, { name: 'Bot 3', bot: true }],
+  };
+  assert.equal(canStart(heartsReady, GAMES[1]), true);
+  assert.equal(startBlockReason(heartsReady, GAMES[1]), null);
+
+  // seats-field rows still win when present (public list rows).
+  assert.equal(occupiedSeats({ seats: 5, players: [null] }), 5);
+  assert.equal(occupiedSeats(null), 0);
 });
 
 test('roster annotates host and you, handles missing data', () => {
