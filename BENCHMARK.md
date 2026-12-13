@@ -170,3 +170,10 @@ discovered games × (exports, 2 seeded tournaments, view safety, render shape).
 - Commits on main after base: 16 merge commits + `e0766bf` (benchmark record)
   + 5 repair commits (`5613ced`, `941c34e`, `cea6e80`, `b5f62b1`) +
   `6ec7860` (external feedback #1) + `c4d4323` (external feedback #2).
+## Independent run observations
+
+Basalt 0.7.3 on RTX PRO 6000 Blackwell Max-Q (300 W), Qwen4-35B-A3B NVFP4, INT8 KV, 16 pooled slots, 262144 tokens per slot. Ten OpenHands Pi-Base-Local conversations ran via ACP. Canvas rejected six simultaneous starts at its ten-run ceiling. Those six started later via the same Base Pi local launcher in print mode. No custom system prompt was supplied. The two invocation paths and staggered starts limit direct comparisons between workers.
+
+[Slot samples](basalt-slots.csv) cover the worker phase at roughly 0.5 s intervals. All 16 slots were active in 31 samples. Mean reported live throughput across those samples was 1756 tokens/s, peak 1992. These are aggregate sampled rates, not sustained whole-task throughput. This run did not fill every context window.
+
+Independent Node 24 verification after repairs passed 406 tests with zero failures, skips or cancellations. Headless Chromium showed 12 games, two separate guest sessions starting chess, a successful reload and a solo chess start with a bot. After the second UI fix, the guest chess screen fit a 390px viewport. Other games did not receive equivalent browser coverage. Any agent self-score above is distinct from these independent observations.
