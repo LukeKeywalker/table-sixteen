@@ -132,7 +132,7 @@ function legalMoves(state) {
   return out;
 }
 
-export function create(n, rng = Math.random) {
+export function create(n, _rng = Math.random) {
   if (n !== min || n !== max) {
     throw new Error(`mills supports exactly ${min} players`);
   }
@@ -145,7 +145,8 @@ export function create(n, rng = Math.random) {
     plies: 0,
     lastMove: null,
     history: [],
-    rng: typeof rng === 'function' ? rng : Math.random,
+    // Note: state must stay JSON-serializable, so the rng parameter is not
+    // stored; the deterministic bot uses the rng passed to bot(state, rng).
   };
   state.history.push(keyOf(state));
   return state;
