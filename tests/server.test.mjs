@@ -106,7 +106,7 @@ async function createTable(app, { game = 'duel', name = 'Host', max } = {}) {
   const body = { game, name };
   if (max !== undefined) body.max = max;
   const res = await api(app, 'POST', '/api/tables', { body });
-  assert.equal(res.status, 201);
+  assert.equal(res.status, 200); // acceptance contract: 200 on create
   assert.ok(res.json.id, 'table id expected');
   assert.ok(res.json.token && res.json.token.length >= 32, 'unguessable token expected');
   return res.json;
@@ -144,7 +144,7 @@ test('create, join, list and snapshot lifecycle', async (t) => {
   );
 
   const join = await api(app, 'POST', `/api/tables/${host.id}/join`, { body: { name: 'Bob' } });
-  assert.equal(join.status, 201);
+  assert.equal(join.status, 200);
   assert.ok(join.json.token);
   assert.notEqual(join.json.token, host.token);
 
@@ -183,7 +183,7 @@ test('concurrent joins on a two seat table: exactly one winner', async (t) => {
     api(app, 'POST', `/api/tables/${host.id}/join`, { body: { name: 'A' } }),
     api(app, 'POST', `/api/tables/${host.id}/join`, { body: { name: 'B' } }),
   ]);
-  const ok = results.filter((r) => r.status === 201);
+  const ok = results.filter((r) => r.status === 200);
   const full = results.filter((r) => r.status === 409);
   assert.equal(ok.length, 1);
   assert.equal(full.length, 1);
