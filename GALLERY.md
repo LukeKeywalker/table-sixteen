@@ -27,3 +27,11 @@ Select a screenshot to open it at full resolution.
 | Hearts | Cribbage |
 | :---: | :---: |
 | [![Hearts — A thirteen-card hand before passing three cards](docs/screenshots/hearts.png)](docs/screenshots/hearts.png) | [![Cribbage — A six-card hand before the first discard](docs/screenshots/cribbage.png)](docs/screenshots/cribbage.png) |
+
+| Backgammon | Go |
+| :---: | :---: |
+| [![Backgammon with the available dice moves beside the board](docs/screenshots/backgammon.png)](docs/screenshots/backgammon.png) | [![Go on a nine-by-nine board with an estimated area score](docs/screenshots/go.png)](docs/screenshots/go.png) |
+
+| Ludo | Spades |
+| :---: | :---: |
+| [![Ludo with four players racing their pawns home](docs/screenshots/ludo.png)](docs/screenshots/ludo.png) | [![Spades with two hearts played in the first trick](docs/screenshots/spades.png)](docs/screenshots/spades.png) |
