@@ -112,11 +112,12 @@ async function createTable(app, { game = 'duel', name = 'Host', max } = {}) {
   return res.json;
 }
 
-async function waitFor(app, id, predicate, timeoutMs = 5000) {
+async function waitFor(app, id, predicate, timeoutMs = 5000, token) {
   const deadline = Date.now() + timeoutMs;
   let last = null;
   while (Date.now() < deadline) {
-    last = (await api(app, 'GET', `/api/tables/${id}`)).json;
+    // Detail snapshots require seat credentials (acceptance contract).
+    last = (await api(app, 'GET', `/api/tables/${id}`, { token })).json;
     if (predicate(last)) return last;
     await new Promise((r) => setTimeout(r, 25));
   }
@@ -187,7 +188,7 @@ test('concurrent joins on a two seat table: exactly one winner', async (t) => {
   const full = results.filter((r) => r.status === 409);
   assert.equal(ok.length, 1);
   assert.equal(full.length, 1);
-  const snap = (await api(app, 'GET', `/api/tables/${host.id}`)).json;
+  const snap = (await api(app, 'GET', `/api/tables/${host.id}`, { token: host.token })).json;
   assert.equal(snap.players.filter(Boolean).length, 2);
 });
 
@@ -320,7 +321,7 @@ test('bot turns run on timers and progress the game without input', async (t) =>
   });
   assert.equal(moved.status, 200);
   // Bot must act on its own via the scheduler.
-  const finished = await waitFor(app, host.id, (snap) => snap.phase === 'finished');
+  const finished = await waitFor(app, host.id, (snap) => snap.phase === 'finished', 5000, host.token);
   assert.deepEqual(finished.result.winners, [0]);
   assert.ok(finished.version > moved.json.version);
 });
@@ -356,14 +357,20 @@ test('rematch resets the table but keeps seats and tokens', async (t) => {
   assert.equal(restarted.json.phase, 'playing');
 });
 
-test('unknown or invalid tokens degrade GET to spectator view', async (t) => {
+test('missing or unknown tokens are rejected on GET detail (acceptance contract)', async (t) => {
   const app = await makeEnv();
   finish(t, app);
   const host = await createTable(app, { name: 'Ada' });
   const bad = await api(app, 'GET', `/api/tables/${host.id}`, { token: 'not-a-real-token' });
-  assert.equal(bad.status, 200);
-  assert.equal(bad.json.you, null);
-  assert.deepEqual(bad.json.moves, []);
+  assert.equal(bad.status, 401);
+  assert.ok(bad.json.error, 'error body expected');
+  const anon = await api(app, 'GET', `/api/tables/${host.id}`);
+  assert.equal(anon.status, 401);
+  assert.ok(anon.json.error, 'error body expected');
+  // A valid token still works.
+  const ok = await api(app, 'GET', `/api/tables/${host.id}`, { token: host.token });
+  assert.equal(ok.status, 200);
+  assert.equal(ok.json.you, 0);
 });
 
 test('JSON body handling: invalid JSON, non-object, oversized body', async (t) => {
