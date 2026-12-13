@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Table Sixteen — Game Hall</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./lobby.mjs"></script>
+</head>
+<body class="lobby-body">
+  <a class="lobby-skip-link" href="#lobby-main">Skip to main content</a>
+
+  <header class="lobby-header">
+    <h1 class="lobby-title">Table&nbsp;Sixteen</h1>
+    <p class="lobby-tagline">A neighborhood game hall. Pick a name, take a seat, play a hand.</p>
+  </header>
+
+  <main id="lobby-main" class="lobby-main">
+    <p id="lobby-status" class="lobby-status" role="status" aria-live="polite"></p>
+
+    <section id="lobby-guest" class="lobby-panel" aria-labelledby="lobby-guest-heading">
+      <h2 id="lobby-guest-heading" class="lobby-panel-heading">Your seat card</h2>
+      <form id="lobby-guest-form" class="lobby-inline-form">
+        <label class="lobby-label" for="lobby-guest-name">Guest name</label>
+        <input id="lobby-guest-name" class="lobby-input" name="guestName" type="text"
+               autocomplete="nickname" maxlength="24" minlength="1" required
+               placeholder="e.g. Moss Giant">
+        <button id="lobby-guest-save" class="lobby-button" type="submit">Save name</button>
+      </form>
+      <p class="lobby-hint">Names are local to this visit and never leave your browser except to join a table.</p>
+    </section>
+
+    <div class="lobby-columns">
+      <section id="lobby-catalog" class="lobby-panel" aria-labelledby="lobby-catalog-heading">
+        <h2 id="lobby-catalog-heading" class="lobby-panel-heading">Game catalog</h2>
+        <ul id="lobby-game-list" class="lobby-game-list" aria-label="Available games"></ul>
+      </section>
+
+      <section id="lobby-host" class="lobby-panel" aria-labelledby="lobby-host-heading">
+        <h2 id="lobby-host-heading" class="lobby-panel-heading">Host a table</h2>
+        <form id="lobby-host-form" class="lobby-form">
+          <label class="lobby-label" for="lobby-host-game">Game</label>
+          <select id="lobby-host-game" class="lobby-input" name="game" required></select>
+          <label class="lobby-label" for="lobby-host-max">Seats</label>
+          <select id="lobby-host-max" class="lobby-input" name="max" required></select>
+          <button id="lobby-host-create" class="lobby-button lobby-button-primary" type="submit">
+            Open table
+          </button>
+        </form>
+      </section>
+    </div>
+
+    <section id="lobby-browser" class="lobby-panel" aria-labelledby="lobby-browser-heading">
+      <h2 id="lobby-browser-heading" class="lobby-panel-heading">Waiting tables</h2>
+      <button id="lobby-browser-refresh" class="lobby-button" type="button">Refresh now</button>
+      <ul id="lobby-table-list" class="lobby-table-list" aria-label="Tables waiting for players"></ul>
+      <p id="lobby-table-empty" class="lobby-hint" hidden>No tables are open yet — host one above.</p>
+    </section>
+
+    <section id="lobby-room" class="lobby-panel lobby-room" hidden
+             aria-labelledby="lobby-room-heading">
+      <h2 id="lobby-room-heading" class="lobby-panel-heading">Waiting room</h2>
+      <p id="lobby-room-summary" class="lobby-room-summary"></p>
+      <ul id="lobby-room-seats" class="lobby-room-seats" aria-label="Seats at this table"></ul>
+      <div class="lobby-room-controls">
+        <button id="lobby-room-bot" class="lobby-button" type="button">Add computer opponent</button>
+        <button id="lobby-room-start" class="lobby-button lobby-button-primary" type="button">
+          Start game
+        </button>
+        <button id="lobby-room-leave" class="lobby-button lobby-button-quiet" type="button">
+          Leave table
+        </button>
+      </div>
+      <p id="lobby-room-note" class="lobby-hint"></p>
+    </section>
+
+    <section id="lobby-game" class="lobby-panel lobby-game" hidden aria-label="Game in progress">
+      <div id="lobby-game-root" class="lobby-game-root"></div>
+      <button id="lobby-game-back" class="lobby-button lobby-button-quiet" type="button">
+        Return to lobby
+      </button>
+    </section>
+  </main>
+
+  <footer class="lobby-footer">
+    <p>Table Sixteen is a fictional-chips, no-accounts, local-network game hall. Original games only.</p>
+  </footer>
+
+  <noscript>
+    <p class="lobby-noscript">Table Sixteen needs JavaScript to talk to the game server. Please enable it.</p>
+  </noscript>
+</body>
+</html>
